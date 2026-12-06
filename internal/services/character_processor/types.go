@@ -9,7 +9,14 @@ const (
 )
 
 type Schema struct {
-	Id            string  `json:"id"`
+	Id string `json:"id"`
+	// The character's identity across every title it appears in: MAL's
+	// /character/<id>. Nullable -- rows the scraper has not re-scraped since
+	// the column was added have none.
+	MalCharacterID *int `json:"mal_character_id"`
+	// Nullable since the scraper started recording characters seen only in a
+	// manga. parseToEntity writes a null as "", which no anime-scoped query
+	// matches; the read database keeps the column NOT NULL.
 	AnimeID       *string `json:"anime_id"`
 	Name          *string `json:"name"`
 	Role          *string `json:"role"`
